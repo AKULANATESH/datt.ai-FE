@@ -1,16 +1,22 @@
-import { DeploymentEnvironmentName } from "./types";
-
-export enum EnvironmentVariableKeys {
-  BACKEND_API_URL = "BACKEND_API_URL",
-}
+import { DeploymentEnvironmentName, EnvironmentVariableKeys } from "./types";
 
 type Environments = Record<DeploymentEnvironmentName, Record<EnvironmentVariableKeys, string>>;
 
 const environmentConfigs: Environments = {
-  [DeploymentEnvironmentName.LOCAL]: { BACKEND_API_URL: "https://jsonplaceholder.typicode.com" },
-  [DeploymentEnvironmentName.DEVELOPMENT]: { BACKEND_API_URL: "https://api.backend.com" },
+  [DeploymentEnvironmentName.LOCAL]: {
+    BACKEND_API_URL: import.meta.env.VITE_BACKEND_API_URL ?? "http://localhost:3000",
+    SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL ?? "",
+    SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY ?? "",
+  },
+  [DeploymentEnvironmentName.DEVELOPMENT]: {
+    BACKEND_API_URL: import.meta.env.VITE_BACKEND_API_URL ?? "http://localhost:3000",
+    SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL ?? "",
+    SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY ?? "",
+  },
   [DeploymentEnvironmentName.PRODUCTION]: {
-    BACKEND_API_URL: "https://api.backend.com",
+    BACKEND_API_URL: import.meta.env.VITE_BACKEND_API_URL ?? "https://api.datt.ai",
+    SUPABASE_URL: import.meta.env.VITE_SUPABASE_URL ?? "",
+    SUPABASE_ANON_KEY: import.meta.env.VITE_SUPABASE_ANON_KEY ?? "",
   },
 };
 

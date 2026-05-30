@@ -34,6 +34,18 @@ apiClient.interceptors.response.use(
   },
 );
 
+export { apiClient };
+
+export async function postFormData<ResponseSchema>(
+  url: string,
+  formData: FormData,
+): Promise<ResponseSchema> {
+  const response = await apiClient.post<ResponseSchema>(url, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return response.data;
+}
+
 export async function get<ResponseSchema>({
   url,
   queryParams,

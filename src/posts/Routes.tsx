@@ -9,8 +9,8 @@ export function PostRoutes(): ReactElement {
   return (
     <Routes>
       <Route index element={<Posts />} />
-      <Route path="/:postId" element={<PostDetails />} />
-      <Route path="/*" element={<NotFoundPage />} />
+      <Route path=":postId" element={<PostDetails />} />
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

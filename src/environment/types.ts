@@ -9,3 +9,9 @@ export enum NodeEnvironment {
   PRODUCTION = "production",
   TEST = "test",
 }
+
+export enum EnvironmentVariableKeys {
+  BACKEND_API_URL = "BACKEND_API_URL",
+  SUPABASE_URL = "SUPABASE_URL",
+  SUPABASE_ANON_KEY = "SUPABASE_ANON_KEY",
+}

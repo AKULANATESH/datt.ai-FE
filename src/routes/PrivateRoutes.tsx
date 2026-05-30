@@ -8,14 +8,14 @@ export function PrivateRoutes(): ReactElement {
   const { isAuthenticated } = useAuthContext();
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" />;
+    return <Navigate to="/login" replace />;
   }
 
   return (
     <Routes>
       <Route path="/" element={<PageWithMenu />}>
-        <Route index element={<Navigate to="/posts" />} />
-        <Route path="/posts/*" element={<PostRoutes />} />
+        <Route index element={<Navigate to="posts" replace />} />
+        <Route path="posts/*" element={<PostRoutes />} />
         <Route path="/*" element={<NotFoundPage />} />
       </Route>
     </Routes>
